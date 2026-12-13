@@ -1,0 +1,66 @@
+/* =========================================================
+   DA « fusion » : landing livre + guide + accompagnement
+   Noir #121110 · crème #f4ede2 · sable #c9b896 · orange doux en touche
+   Titres Fraunces · texte Source Serif 4 · étiquettes Archivo
+   Chargé après les styles de la page : il surcharge sans rien casser.
+   ========================================================= */
+:root{
+  --paper:#f4ede2;
+  --accent:#c9b896;
+  --accent-dark:#8a6a2f;
+  --gold:#c9b896;
+  --touch:#D68040;
+  --btn-shadow:#9c8a68;
+  --display:"Fraunces",Georgia,serif;
+}
+
+/* ---------- Titres ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:500;font-stretch:100%;letter-spacing:-.01em;line-height:1.14}
+h1,h2{line-height:1.12}
+.hero h1{font-size:clamp(32px,5vw,54px)}
+h3{font-size:21px}
+em.hl{font-style:italic;font-weight:400;color:var(--accent)}
+.optin h3{font-size:24px;font-stretch:100%}
+.offer-row h3{font-size:19px}
+
+/* ---------- Bandeau du haut ---------- */
+.topbar{background:var(--ink);color:var(--accent);border-bottom:1px solid rgba(244,237,226,.14)}
+.topbar strong{font-weight:700}
+
+/* ---------- Hero ---------- */
+.hero::before{background:radial-gradient(circle,rgba(201,184,150,.13),transparent 65%)}
+.hero .kicker{color:var(--accent)}
+.ribbon{background:var(--ink);color:var(--accent);border:1px solid var(--accent);box-shadow:0 8px 20px -6px rgba(0,0,0,.5);font-weight:700}
+
+/* ---------- Carte formulaire ---------- */
+.optin{background:var(--paper);border-top:3px solid var(--accent)}
+.field input{background:#fff}
+.field input:focus{border-color:var(--accent-dark)}
+.btn{background:var(--accent);color:var(--ink);font-weight:700;font-stretch:100%;box-shadow:0 4px 0 var(--btn-shadow)}
+.btn:hover{background:#d4c4a2}
+.btn:active{box-shadow:0 2px 0 var(--btn-shadow)}
+.btn small{font-weight:500}
+.btn-alt{background:transparent;font-weight:600}
+.steps span.on{background:var(--accent-dark)}
+
+/* ---------- Contenu ---------- */
+.pull{border-left-color:var(--accent-dark)}
+.bullets li{background:#fbf7f0}
+.bullets li::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121110' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat}
+.bullets b{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.how{background:#fbf7f0}
+.offer-card{background:#fbf7f0}
+
+/* ---------- Touches d'orange doux (chiffres, signes) ---------- */
+.how .n,.mini-guide,.guide .g-num{color:var(--touch)}
+.faq summary{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.faq summary::after{color:var(--touch)}
+
+/* ---------- Barre collante mobile ---------- */
+@media (max-width:640px){
+  .hero h1{font-size:29px}
+  .sticky-cta .btn{box-shadow:0 4px 0 var(--btn-shadow)}
+}
+
+/* ---------- Typographie des titres : pas de point d'interrogation orphelin ---------- */
+h1,h2,h3{text-wrap:balance}
