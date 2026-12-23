@@ -17,6 +17,10 @@ book-funnel/
    Sur mobile, le lien ouvre directement l'appli Amazon si elle est installée.
 4. Dans Systeme.io, le tag déclenche l'email qui envoie le guide offert.
 
+> Depuis le 23/12/2026 : la page du livre (`index.html`) inscrit à la newsletter,
+> sans tag. Seule la page `/guide/` ajoute le tag qui envoie le guide.
+> Dans Systeme.io, les inscrits newsletter sont donc les contacts sans tag.
+
 ## 1. Préparer Systeme.io (10 min)
 
 1. **Créer le tag** : Contacts > Tags > « Créer » → `book-nutrition-antifragile`.

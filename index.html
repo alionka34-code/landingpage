@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121110">
-<title>Nutrition Antifragile – Le livre + votre guide offert</title>
-<meta name="description" content="Commandez Nutrition Antifragile d'Alionka Houl et recevez gratuitement le guide « 5 réflexes santé à remettre en question ».">
+<title>Nutrition Antifragile – Le livre d'Alionka Houl</title>
+<meta name="description" content="Ce que l'industrie agroalimentaire ne vous dira jamais, raconté par quelqu'un qui y a travaillé. Le livre d'Alionka Houl, et sa newsletter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Archivo:wdth,wght@75..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -252,6 +252,13 @@ footer a{color:#b5aca2}
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{font-size:16.5px;padding:14px 12px;box-shadow:0 4px 0 var(--accent-dark)}
 }
+
+/* ---------- Livre seul dans le hero ---------- */
+.stack.solo{display:flex;align-items:center;justify-content:center}
+.stack.solo .book{position:relative;left:auto;top:auto;width:300px}
+.hero .optin{position:relative;z-index:1}
+@media (max-width:860px){.stack.solo{aspect-ratio:auto;height:auto;padding:8px 0 20px}.stack.solo .book{width:220px}}
+@media (max-width:640px){.stack.solo{height:auto;padding:4px 0 14px}.stack.solo .book{width:132px}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -269,34 +276,30 @@ footer a{color:#b5aca2}
 </head>
 <body>
 
-<div class="topbar"><span class="t-long"><strong>Guide offert</strong> avec chaque exemplaire du livre</span><span class="t-short"><strong>Guide offert</strong> avec chaque exemplaire du livre</span></div>
-
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="wrap">
-    <h1>Vous mangez « sain »… et pourtant <em class="hl">quelque chose cloche</em>&nbsp;?</h1>
+    <h1>Vous mangez «&nbsp;sain&nbsp;»… et pourtant <em class="hl">quelque chose cloche</em>&nbsp;?</h1>
     <p class="sub">Ce que l'industrie agroalimentaire ne vous dira jamais, raconté par quelqu'un qui y a travaillé.</p>
 
     <div class="hero-grid">
-      <div class="stack" aria-hidden="true">
+      <div class="stack solo" aria-hidden="true">
         <div class="book cover-img"></div>
-        <div class="ribbon">Offert</div>
-        <div class="guide guide-real"><img src="assets/guide-couverture.jpg" alt="" width="641" height="910"></div>
       </div>
 
       <div class="optin" id="commander">
         <div class="choice">
           <p class="step-label">Votre commande</p>
-          <h3>Que souhaitez-vous recevoir&nbsp;?</h3>
-          <button class="btn js-open" type="button">Je veux le livre Nutrition Antifragile + le guide 100 % offert<small>Recommandé · le guide arrive par email</small></button>
-          <a class="btn-alt js-amazon" href="#">Je veux seulement le livre Nutrition Antifragile</a>
+          <h3>Le livre, et la suite par email&nbsp;?</h3>
+          <button class="btn js-open" type="button">Je veux le livre + la newsletter<small>Une évidence alimentaire remise en question à chaque email</small></button>
+          <a class="btn-alt js-amazon" href="#">Non, je veux seulement le livre Nutrition Antifragile</a>
         </div>
         <form class="js-optin" novalidate hidden>
           <button class="back js-back" type="button">← Retour</button>
-          <p class="step-label">Livre + guide offert</p>
+          <p class="step-label">Livre + newsletter</p>
           <p class="form-msg" role="alert"></p>
-          <h3>Où dois-je vous envoyer votre guide offert&nbsp;?</h3>
-          <p class="lead">Indiquez votre prénom et votre email : vous êtes ensuite redirigé·e vers Amazon pour commander le livre, et le guide arrive dans votre boîte mail.</p>
+          <h3>Où dois-je vous écrire&nbsp;?</h3>
+          <p class="lead">Une étiquette, une croyance ou un argument santé passé au crible, par email. Après l'inscription, vous arrivez sur Amazon pour commander le livre.</p>
           <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="field">
             <label for="prenom-1">Votre prénom</label>
@@ -308,8 +311,8 @@ footer a{color:#b5aca2}
             <input id="email-1" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vous@exemple.fr" required>
             <p class="err">Cette adresse email ne semble pas valide.</p>
           </div>
-          <button class="btn" type="submit">Je commande le livre sur Amazon →<small>et je reçois mon guide offert</small></button>
-          <p class="reassure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Vos données restent privées. Désinscription en un clic.</p>
+          <button class="btn" type="submit">Je m'inscris et je commande le livre →<small>newsletter gratuite · livre sur Amazon</small></button>
+          <p class="reassure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Votre email sert uniquement à la newsletter. Désinscription en un clic.</p>
         </form>
       </div>
     </div>
@@ -323,11 +326,11 @@ footer a{color:#b5aca2}
   <div class="narrow">
     <p class="kicker">Pourquoi ce livre</p>
     <h2>Vous faites attention. Vous suivez les bons conseils. Alors pourquoi avez-vous l'impression de tourner en rond&nbsp;?</h2>
-    <p class="big">Vous lisez les étiquettes. Vous remplissez votre assiette « équilibrée ». Vous avez déjà supprimé un aliment, puis un autre.</p>
+    <p class="big">Vous lisez les étiquettes. Vous remplissez votre assiette «&nbsp;équilibrée&nbsp;». Vous avez déjà supprimé un aliment, puis un autre.</p>
     <p>Et pourtant, la fatigue est toujours là. Les conseils se contredisent d'un article à l'autre. Et une petite voix vous dit que vous passez à côté de quelque chose.</p>
-    <p>Pendant des années, j'ai travaillé <b>de l'autre côté du rayon</b> : dans la recherche agroalimentaire. J'ai vu comment les produits sont pensés, comment les messages « santé » sont construits, et pourquoi tant de croyances nutritionnelles nous paraissent évidentes.</p>
+    <p>Pendant des années, j'ai travaillé <b>de l'autre côté du rayon</b> : dans la recherche agroalimentaire. J'ai vu comment les produits sont pensés, comment les messages «&nbsp;santé&nbsp;» sont construits, et pourquoi tant de croyances nutritionnelles nous paraissent évidentes.</p>
     <p class="pull">Le problème n'est pas votre manque de volonté. C'est un environnement conçu pour influencer vos choix, souvent sans que vous en ayez conscience.</p>
-    <p>J'ai écrit <b>Nutrition Antifragile</b> pour vous ouvrir les coulisses du « manger sain » et vous rendre ce qu'on vous a pris : <b>le pouvoir sur votre assiette.</b></p>
+    <p>J'ai écrit <b>Nutrition Antifragile</b> pour vous ouvrir les coulisses du «&nbsp;manger sain&nbsp;» et vous rendre ce qu'on vous a pris : <b>le pouvoir sur votre assiette.</b></p>
   </div>
 </section>
 
@@ -338,23 +341,23 @@ footer a{color:#b5aca2}
     <h2>Ce que vous allez découvrir</h2>
     <ul class="bullets">
       <li><b>Les coulisses de l'industrie agroalimentaire</b>, racontées par quelqu'un qui y a travaillé : ce qui se décide avant qu'un produit n'arrive dans votre caddie.</li>
-      <li><b>Pourquoi une assiette « équilibrée » ne suffit pas toujours</b> à être en bonne santé, et ce qu'on oublie presque toujours de regarder.</li>
+      <li><b>Pourquoi une assiette «&nbsp;équilibrée&nbsp;» ne suffit pas toujours</b> à être en bonne santé, et ce qu'on oublie presque toujours de regarder.</li>
       <li><b>Les croyances nutritionnelles</b> que l'on répète depuis des décennies… et d'où elles viennent vraiment.</li>
       <li><b>Les mécanismes invisibles</b> qui orientent vos choix alimentaires au supermarché comme à table.</li>
-      <li><b>Comment devenir « antifragile »</b> face aux injonctions : arrêter de subir les modes et retrouver une alimentation qui vous ressemble.</li>
+      <li><b>Comment devenir «&nbsp;antifragile&nbsp;»</b> face aux injonctions : arrêter de subir les modes et retrouver une alimentation qui vous ressemble.</li>
     </ul>
   </div>
 </section>
 
-<!-- ================= COMMENT ÇA MARCHE ================= -->
+<!-- ================= LA NEWSLETTER ================= -->
 <section class="how-dark">
   <div class="wrap">
-    <p class="kicker">Simple et rapide</p>
-    <h2>Comment ça marche</h2>
+    <p class="kicker">La newsletter</p>
+    <h2>Le livre ouvre les coulisses. La newsletter y retourne.</h2>
     <div class="how-grid">
-      <div class="how"><div class="n">1</div><h3>Vous indiquez votre prénom et votre email</h3><p>C'est là que je vous envoie votre guide offert.</p></div>
-      <div class="how"><div class="n">2</div><h3>Vous commandez le livre sur Amazon</h3><p>Vous êtes redirigé·e automatiquement vers la page du livre sur Amazon.</p></div>
-      <div class="how"><div class="n">3</div><h3>Vous recevez votre guide par email</h3><p>Commencez dès aujourd'hui, pendant que votre livre est en route.</p></div>
+      <div class="how"><h3>Une étiquette</h3><p>Un produit du rayon, sa liste d'ingrédients, et ce que l'emballage préfère mettre en avant.</p></div>
+      <div class="how"><h3>Une croyance</h3><p>Une évidence nutritionnelle : d'où elle vient, à qui elle profite, ce qu'il en reste.</p></div>
+      <div class="how"><h3>Un argument santé</h3><p>«&nbsp;Riche en&nbsp;», «&nbsp;sans&nbsp;», «&nbsp;0 %&nbsp;» : comment ces promesses se construisent, vues de l'intérieur.</p></div>
     </div>
   </div>
 </section>
@@ -378,11 +381,11 @@ footer a{color:#b5aca2}
   <div class="narrow">
     <p class="kicker">Questions fréquentes</p>
     <h2>Vous vous demandez peut-être…</h2>
-    <details><summary>Le guide est-il vraiment offert ?</summary><p>Oui. Vous laissez votre prénom et votre email, vous commandez le livre, et le guide arrive dans votre boîte mail.</p></details>
-    <details><summary>J'ai déjà acheté le livre. Je peux recevoir le guide ?</summary><p>Bien sûr. Remplissez simplement le formulaire : le guide vous est envoyé comme à tous les lecteurs.</p></details>
+    <details><summary>Que vais-je recevoir avec la newsletter ?</summary><p>Une étiquette, une croyance ou un argument santé passé au crible, dans le prolongement du livre. L'inscription est gratuite.</p></details>
+    <details><summary>J'ai déjà le livre. Je peux recevoir la newsletter ?</summary><p>Bien sûr. Remplissez le formulaire, puis fermez simplement la page Amazon qui s'ouvre ensuite.</p></details>
     <details><summary>Où et comment le livre est-il livré ?</summary><p>Le livre est vendu et expédié par Amazon. Les délais et frais de livraison sont ceux indiqués sur Amazon au moment de votre commande.</p></details>
     <details><summary>Ce livre est-il un régime ?</summary><p>Non. C'est un livre pour comprendre : comprendre l'industrie, les croyances et les mécanismes qui influencent vos choix, pour décider ensuite par vous-même.</p></details>
-    <details><summary>Que faites-vous de mon email ?</summary><p>Je l'utilise pour vous envoyer votre guide et des contenus liés au livre. Vous pouvez vous désinscrire en un clic, à tout moment.</p></details>
+    <details><summary>Que faites-vous de mon email ?</summary><p>Je l'utilise uniquement pour vous envoyer la newsletter. Vous pouvez vous désinscrire en un clic, à tout moment.</p></details>
   </div>
 </section>
 
@@ -393,21 +396,20 @@ footer a{color:#b5aca2}
       <p class="kicker" style="color:var(--gold)">Dernière chose</p>
       <h2>Reprenez le pouvoir sur votre assiette, dès aujourd'hui.</h2>
       <p>Vous pouvez continuer à suivre des conseils qui se contredisent. Ou vous pouvez enfin comprendre ce qui se joue dans votre assiette, et faire vos choix en conscience.</p>
-      <p>Commandez <b style="color:#fff">Nutrition Antifragile</b> et recevez votre guide offert.</p>
-      <p class="ps"><b>P.S.</b> Le guide « 5 réflexes santé » est offert avec le livre pendant le lancement. Remplissez le formulaire pour le recevoir.</p>
+      <p><b style="color:#fff">Nutrition Antifragile</b> est disponible en broché sur Amazon.</p>
     </div>
     <div class="optin">
       <div class="choice">
         <p class="step-label">Votre commande</p>
-        <h3>Que souhaitez-vous recevoir&nbsp;?</h3>
-        <button class="btn js-open" type="button">Je veux le livre Nutrition Antifragile + le guide 100 % offert<small>Recommandé · le guide arrive par email</small></button>
-        <a class="btn-alt js-amazon" href="#">Je veux seulement le livre Nutrition Antifragile</a>
+        <h3>Le livre, et la suite par email&nbsp;?</h3>
+        <button class="btn js-open" type="button">Je veux le livre + la newsletter<small>Une évidence alimentaire remise en question à chaque email</small></button>
+        <a class="btn-alt js-amazon" href="#">Non, je veux seulement le livre Nutrition Antifragile</a>
       </div>
       <form class="js-optin" novalidate hidden>
         <button class="back js-back" type="button">← Retour</button>
-        <p class="step-label">Livre + guide offert</p>
+        <p class="step-label">Livre + newsletter</p>
         <p class="form-msg" role="alert"></p>
-        <h3>Recevez votre guide offert</h3>
+        <h3>Où dois-je vous écrire&nbsp;?</h3>
         <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="field">
           <label for="prenom-2">Votre prénom</label>
@@ -419,14 +421,14 @@ footer a{color:#b5aca2}
           <input id="email-2" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vous@exemple.fr" required>
           <p class="err">Cette adresse email ne semble pas valide.</p>
         </div>
-        <button class="btn" type="submit">Je commande le livre sur Amazon →<small>et je reçois mon guide offert</small></button>
-        <p class="reassure">Vos données restent privées. Désinscription en un clic.</p>
+        <button class="btn" type="submit">Je m'inscris et je commande le livre →<small>newsletter gratuite · livre sur Amazon</small></button>
+        <p class="reassure">Votre email sert uniquement à la newsletter. Désinscription en un clic.</p>
       </form>
     </div>
   </div>
 </section>
 
-<div class="sticky-cta" aria-hidden="true"><a class="btn" href="#commander" tabindex="-1">Recevoir mon guide offert →</a></div>
+<div class="sticky-cta" aria-hidden="true"><a class="btn" href="#commander" tabindex="-1">Commander le livre →</a></div>
 
 <footer>
   © 2026 Alionka Houl · Nutrition Antifragile · <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a>
@@ -448,7 +450,7 @@ const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",
    pour que l'appli Amazon s'ouvre sur mobile si elle est installée). */
 document.querySelectorAll(".js-amazon").forEach(a => { a.href = AMAZON_URL; });
 
-/* Option 1 « livre + guide » : affiche le formulaire de la même boîte */
+/* Option 1 « livre + newsletter » : affiche le formulaire de la même boîte */
 function openForm(box, focus){
   box.querySelector(".choice").hidden = true;
   box.querySelector(".js-optin").hidden = false;
@@ -500,13 +502,13 @@ forms.forEach(form => {
     if (!vp) return p.focus();
     if (!vm) return m.focus();
 
-    const btn = form.querySelector("button");
+    const btn = form.querySelector("button[type=submit]");
     const label = btn.innerHTML;
     btn.disabled = true;
     btn.innerHTML = "Envoi en cours…";
     if (document.activeElement) document.activeElement.blur(); // ferme le clavier mobile
 
-    const data = { prenom: p.value.trim(), email: m.value.trim(), website: form.website.value };
+    const data = { prenom: p.value.trim(), email: m.value.trim(), website: form.website.value, liste: "newsletter" };
     const result = await send(data);
     btn.disabled = false;
     btn.innerHTML = label;
@@ -522,7 +524,7 @@ forms.forEach(form => {
       return;
     }
 
-    // Succès : lead enregistré + tag ajouté → redirection vers Amazon
+    // Succès : contact enregistré (sans le tag du guide) → redirection vers Amazon
     btn.disabled = true;
     btn.innerHTML = `Merci ${esc(data.prenom)} ! Redirection vers Amazon…`;
     if (window.fbq) fbq("track", "Lead");   // pixel Meta, s'il est installé

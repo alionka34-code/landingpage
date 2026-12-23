@@ -1,6 +1,8 @@
 // Fonction serverless Vercel : POST /api/subscribe
 // Crée (ou retrouve) le contact dans Systeme.io puis lui ajoute le tag
-// qui déclenche l'envoi du guide offert.
+// qui déclenche l'envoi du guide offert (page /guide/).
+// Avec liste = "newsletter" (page du livre), le contact est enregistré SANS tag :
+// il ne reçoit donc ni le guide ni sa séquence d'emails.
 //
 // Variables d'environnement à définir dans Vercel (Settings > Environment Variables) :
 //   SYSTEMEIO_API_KEY  → Systeme.io > Paramètres > Clé API publique
@@ -96,6 +98,9 @@ module.exports = async (req, res) => {
       console.error("Contact introuvable après 422 :", created.body);
       return res.status(502).json({ ok: false, error: "systemeio_lookup" });
     }
+
+    // Newsletter : contact enregistré, on s'arrête avant le tag du guide
+    if (data && data.liste === "newsletter") return res.status(200).json({ ok: true });
 
     // Tag : on cherche d'abord par son nom, sinon on prend l'ID des réglages Vercel
     const tagId = (await findTagId(TAG_NAME, apiKey)) || envTagId;
