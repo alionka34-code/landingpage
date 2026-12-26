@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/subscribe",
+      "destination": "https://livre-nutrition-antifragile.vercel.app/api/subscribe"
+    }
+  ]
+}

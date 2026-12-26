@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Lettres Antifragiles – Alionka Houl</title>
+<meta name="description" content="Une lettre. Chaque semaine. Pour penser autrement l'alimentation, mieux comprendre ton corps et cultiver ta santé avec simplicité, liberté et plaisir.">
+<meta name="theme-color" content="#f4ede2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les Lettres Antifragiles">
+<meta property="og:description" content="Une lettre. Chaque semaine. Gratuit.">
+<meta property="og:url" content="https://lettres-antifragiles.vercel.app/">
+<meta property="og:image" content="https://lettres-antifragiles.vercel.app/assets/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <svg class="lettre" viewBox="0 0 340 250" role="img" aria-label="Une enveloppe scellée par le portrait d'Alionka">
+    <defs>
+      <clipPath id="rond"><circle cx="170" cy="142" r="37"/></clipPath>
+      <radialGradient id="cire" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#dd8047"/><stop offset=".55" stop-color="#b9571f"/><stop offset="1" stop-color="#8b3a10"/></radialGradient>
+    </defs>
+    <g transform="rotate(-4 170 125)">
+      <g class="papier" fill="#fdfaf4" stroke="#1d1b19" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M27 32 C110 29 230 33 314 30 C316 88 313 160 315 219 C220 222 118 218 26 221 C28 160 25 92 27 32Z"/>
+        <path fill="none" d="M27 221 C62 190 96 160 131 128 M314 219 C280 189 245 160 209 129"/>
+        <path d="M27 32 C70 66 126 116 156 137 C166 144 174 144 184 137 C216 114 270 68 314 30"/>
+      </g>
+    </g>
+    <g class="sceau">
+      <path fill="url(#cire)" d="M170 93 C184 90 197 97 206 106 C217 112 221 127 219 141 C222 156 213 170 203 178 C194 189 179 192 167 190 C153 193 140 185 133 175 C122 167 119 153 121 141 C119 127 126 113 137 107 C145 97 157 92 170 93Z"/>
+      <image href="assets/sceau.jpg" x="133" y="105" width="74" height="74" clip-path="url(#rond)"/>
+      <circle cx="170" cy="142" r="37.5" fill="none" stroke="#7a310c" stroke-opacity=".75" stroke-width="2"/>
+      <path d="M134 124 A40 40 0 0 1 168 101" fill="none" stroke="#ffd9b8" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <h1>Les Lettres Antifragiles</h1>
+  <p class="rythme">Une lettre. Chaque semaine.</p>
+  <p class="promesse">Pour penser autrement l'alimentation, mieux comprendre ton corps et cultiver ta santé avec simplicité, liberté et plaisir.</p>
+
+  <form novalidate>
+    <label class="cache" for="email">Ton adresse e-mail</label>
+    <input id="email" name="email" type="email" placeholder="Ton adresse e-mail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
+    <div class="cache" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit">Recevoir les lettres</button>
+    <p class="erreur" role="alert"></p>
+    <p class="date">Première lettre le 1<sup>er</sup> janvier 2027.</p>
+  </form>
+  <div class="merci" tabindex="-1" hidden>
+    <h2>C'est noté.</h2>
+    <p>Ta première lettre arrive <span class="quand">le 1<sup>er</sup> janvier 2027</span>.</p>
+  </div>
+  <p class="bas">Gratuit. Désinscription à tout moment.<br><a href="/confidentialite/">Politique de confidentialité</a></p>
+</main>
+<script>
+const form = document.querySelector("form"), err = document.querySelector(".erreur"), btn = form.querySelector("button");
+// Une fois la première lettre partie, la date ne s'affiche plus
+if (Date.now() >= Date.parse("2027-01-01T12:00:00+01:00")) {
+  document.querySelector(".date").hidden = true;
+  document.querySelector(".quand").textContent = "très bientôt";
+}
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = form.email.value.trim();
+  form.email.removeAttribute("aria-invalid");
+  err.textContent = "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    err.textContent = "Cette adresse ne semble pas valide.";
+    form.email.setAttribute("aria-invalid", "true");
+    form.email.focus();
+    return;
+  }
+  btn.disabled = true; btn.textContent = "Un instant…";
+  try {
+    const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, website: form.website.value, liste: "newsletter" }) });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    const m = document.querySelector(".merci");
+    form.hidden = true; m.hidden = false; m.focus();
+  } catch (x) {
+    err.textContent = "L'inscription n'a pas fonctionné. Réessaie dans un instant.";
+    btn.disabled = false; btn.textContent = "Recevoir les lettres";
+  }
+});
+</script>
+</body>
+</html>

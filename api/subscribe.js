@@ -1,7 +1,7 @@
 // Fonction serverless Vercel : POST /api/subscribe
 // Crée (ou retrouve) le contact dans Systeme.io puis lui ajoute le tag
 // qui déclenche l'envoi du guide offert (page /guide/).
-// Avec liste = "newsletter" (page du livre), le contact est enregistré SANS tag :
+// Avec liste = "newsletter" (page du livre et lettres-antifragiles.vercel.app), le contact est enregistré SANS tag :
 // il ne reçoit donc ni le guide ni sa séquence d'emails.
 //
 // Variables d'environnement à définir dans Vercel (Settings > Environment Variables) :
@@ -68,7 +68,9 @@ module.exports = async (req, res) => {
   // Robot détecté : on répond OK sans rien enregistrer.
   if (honeypot) return res.status(200).json({ ok: true });
 
-  if (!prenom || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  // Le prénom est facultatif pour les Lettres Antifragiles (page /lettres : email seul)
+  const newsletter = !!data && data.liste === "newsletter";
+  if ((!prenom && !newsletter) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return res.status(400).json({ ok: false, error: "invalid_input" });
   }
 
@@ -80,7 +82,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         email,
         locale: "fr",
-        fields: [{ slug: "first_name", value: prenom }],
+        fields: prenom ? [{ slug: "first_name", value: prenom }] : [],
       }),
     });
 
@@ -100,7 +102,7 @@ module.exports = async (req, res) => {
     }
 
     // Newsletter : contact enregistré, on s'arrête avant le tag du guide
-    if (data && data.liste === "newsletter") return res.status(200).json({ ok: true });
+    if (newsletter) return res.status(200).json({ ok: true });
 
     // Tag : on cherche d'abord par son nom, sinon on prend l'ID des réglages Vercel
     const tagId = (await findTagId(TAG_NAME, apiKey)) || envTagId;
