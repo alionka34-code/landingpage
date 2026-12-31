@@ -1,12 +1,12 @@
 // Fonction serverless Vercel : POST /api/subscribe
-// Crée (ou retrouve) le contact dans Systeme.io puis lui ajoute le tag
-// qui déclenche l'envoi du guide offert (page /guide/).
-// Avec liste = "newsletter" (page du livre et lettres-antifragiles.vercel.app), le contact est enregistré SANS tag :
-// il ne reçoit donc ni le guide ni sa séquence d'emails.
+// Crée (ou retrouve) le contact dans Systeme.io puis lui ajoute le tag "lettres-antifragiles" :
+// c'est la liste d'envoi des Lettres Antifragiles (sans ce tag, la personne ne reçoit aucune lettre).
+// Appelée par la page du livre, lettres-antifragiles.vercel.app, /guide/ et les automatisations Instagram (Zernio).
+// Avec liste = "newsletter", le prénom est facultatif.
 //
 // Variables d'environnement à définir dans Vercel (Settings > Environment Variables) :
 //   SYSTEMEIO_API_KEY  → Systeme.io > Paramètres > Clé API publique
-//   SYSTEMEIO_TAG_ID   → ID numérique du tag (ex. "book-nutrition-antifragile")
+//   SYSTEMEIO_TAG_ID   → ID numérique du tag "lettres-antifragiles" (secours si la recherche par nom échoue)
 //   Les anciens noms SYSTEME_API_KEY / SYSTEME_TAG_ID sont aussi acceptés.
 //
 // La clé API reste côté serveur : elle n'apparaît jamais dans la page.
@@ -35,7 +35,7 @@ async function findContactId(email, apiKey) {
   return match ? match.id : null;
 }
 
-const TAG_NAME = process.env.SYSTEMEIO_TAG_NAME || "book-nutrition-antifragile";
+const TAG_NAME = "lettres-antifragiles";
 
 // Retrouve l'ID du tag à partir de son nom (évite de dépendre d'un ID copié à la main)
 async function findTagId(name, apiKey) {
@@ -62,7 +62,13 @@ module.exports = async (req, res) => {
   let data = req.body;
   if (typeof data === "string") { try { data = JSON.parse(data); } catch (_) { data = {}; } }
   const prenom = String((data && data.prenom) || "").trim().slice(0, 80);
-  const email = String((data && data.email) || "").trim().toLowerCase().slice(0, 200);
+  let email = String((data && data.email) || "").trim().toLowerCase().slice(0, 1000);
+  // Instagram : l'adresse peut être écrite au milieu d'une phrase (« mon mail : a@b.fr »)
+  if (data && data.liste === "newsletter") {
+    const m = email.match(/[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/);
+    if (m) email = m[0];
+  }
+  email = email.slice(0, 200);
   const honeypot = String((data && data.website) || "");
 
   // Robot détecté : on répond OK sans rien enregistrer.
@@ -101,14 +107,11 @@ module.exports = async (req, res) => {
       return res.status(502).json({ ok: false, error: "systemeio_lookup" });
     }
 
-    // Newsletter : contact enregistré, on s'arrête avant le tag du guide
-    if (newsletter) return res.status(200).json({ ok: true });
-
     // Tag : on cherche d'abord par son nom, sinon on prend l'ID des réglages Vercel
     const tagId = (await findTagId(TAG_NAME, apiKey)) || envTagId;
     if (!tagId) return res.status(502).json({ ok: false, error: "systemeio_tag_missing" });
 
-    // 2. Ajouter le tag (déclenche la règle d'automatisation qui envoie le guide)
+    // 2. Ajouter le tag (liste d'envoi des Lettres Antifragiles)
     const tagged = await sio(`/contacts/${contactId}/tags`, apiKey, {
       method: "POST",
       body: JSON.stringify({ tagId }),
